@@ -1,0 +1,154 @@
+# mihomo 配置示例（片段）
+# 使用前请将 proxies / proxy-groups 中的占位节点替换为你自己的节点信息。
+# 规则集通过 GitHub Raw 拉取，如访问不畅可替换为 jsDelivr 镜像：
+#   https://cdn.jsdelivr.net/gh/2898531823/mihomo-rules@main/rules/<name>.yaml
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: "example-node"
+    type: ss
+    server: example.com
+    port: 443
+    cipher: aes-128-gcm
+    password: "password"
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - example-node
+      - DIRECT
+
+rule-providers:
+  private:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/private.yaml"
+    path: ./ruleset/private.yaml
+    interval: 86400
+
+  ads:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/ads.yaml"
+    path: ./ruleset/ads.yaml
+    interval: 86400
+
+  ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/ai.yaml"
+    path: ./ruleset/ai.yaml
+    interval: 86400
+
+  google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/google.yaml"
+    path: ./ruleset/google.yaml
+    interval: 86400
+
+  telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/telegram.yaml"
+    path: ./ruleset/telegram.yaml
+    interval: 86400
+
+  github:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/github.yaml"
+    path: ./ruleset/github.yaml
+    interval: 86400
+
+  streaming:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/streaming.yaml"
+    path: ./ruleset/streaming.yaml
+    interval: 86400
+
+  social:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/social.yaml"
+    path: ./ruleset/social.yaml
+    interval: 86400
+
+  gaming:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/gaming.yaml"
+    path: ./ruleset/gaming.yaml
+    interval: 86400
+
+  apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/apple.yaml"
+    path: ./ruleset/apple.yaml
+    interval: 86400
+
+  microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/microsoft.yaml"
+    path: ./ruleset/microsoft.yaml
+    interval: 86400
+
+  direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/direct.yaml"
+    path: ./ruleset/direct.yaml
+    interval: 86400
+
+  proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/proxy.yaml"
+    path: ./ruleset/proxy.yaml
+    interval: 86400
+
+rules:
+  # 私有地址与本地网络直连
+  - RULE-SET,private,DIRECT
+  # 广告与追踪拦截
+  - RULE-SET,ads,REJECT
+  # 常见海外服务按分类走代理
+  - RULE-SET,ai,PROXY
+  - RULE-SET,google,PROXY
+  - RULE-SET,telegram,PROXY
+  - RULE-SET,github,PROXY
+  - RULE-SET,streaming,PROXY
+  - RULE-SET,social,PROXY
+  - RULE-SET,gaming,PROXY
+  # Apple / Microsoft 在中国大陆通常可直连，可按需改为 PROXY
+  - RULE-SET,apple,DIRECT
+  - RULE-SET,microsoft,DIRECT
+  # 国内常见域名直连
+  - RULE-SET,direct,DIRECT
+  # 其他常见海外基础服务
+  - RULE-SET,proxy,PROXY
+  # 国内 IP 兜底直连
+  - GEOIP,CN,DIRECT
+  # 其余流量走代理
+  - MATCH,PROXY
