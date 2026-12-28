@@ -136,9 +136,27 @@ rule-providers:
     path: ./ruleset/avsubtitles.yaml
     interval: 86400
 
+  getav:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/getav.yaml"
+    path: ./ruleset/getav.yaml
+    interval: 86400
+
+  subtitlecat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/subtitlecat.yaml"
+    path: ./ruleset/subtitlecat.yaml
+    interval: 86400
+
 rules:
-  # AVSubtitles（个人自定义规则，优先级最高）
+  # AVSubtitles / GetAV / SubtitleCat（个人自定义规则，优先级最高）
   - RULE-SET,avsubtitles,PROXY
+  - RULE-SET,getav,PROXY
+  - RULE-SET,subtitlecat,PROXY
   # 私有地址与本地网络直连
   - RULE-SET,private,DIRECT
   # 广告与追踪拦截

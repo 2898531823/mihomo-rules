@@ -20,7 +20,9 @@
 │   ├── microsoft.yaml         # Microsoft
 │   ├── direct.yaml            # 中国大陆常见直连域名
 │   ├── proxy.yaml             # 其他常见海外基础服务
-│   └── avsubtitles.yaml       # AVSubtitles（个人自定义规则）
+│   ├── avsubtitles.yaml       # AVSubtitles（个人自定义规则）
+│   ├── getav.yaml             # GetAV（个人自定义规则）
+│   └── subtitlecat.yaml       # SubtitleCat（个人自定义规则）
 ├── examples/
 │   └── mihomo-config.yaml     # mihomo 配置示例
 ├── scripts/
@@ -47,6 +49,8 @@
 | `direct` | 中国大陆常见站点与 `.cn` 后缀 | `DIRECT` |
 | `proxy` | 其他常见海外基础服务（Docker、PyPI、Wikipedia 等） | 代理 |
 | `avsubtitles` | AVSubtitles（个人自定义规则） | 代理 |
+| `getav` | GetAV 主站与备用入口（个人自定义规则） | 代理 |
+| `subtitlecat` | SubtitleCat（个人自定义规则） | 代理 |
 
 ## 在 mihomo 中使用
 

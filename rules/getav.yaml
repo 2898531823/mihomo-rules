@@ -1,0 +1,10 @@
+# mihomo rule-provider
+# 类别：GetAV（个人自定义规则）
+# behavior: classical
+payload:
+  - DOMAIN-SUFFIX,getav.net
+  - DOMAIN-SUFFIX,getav.me
+  - DOMAIN-SUFFIX,getav.live
+  - DOMAIN-SUFFIX,getav.co
+  - DOMAIN-SUFFIX,getav.ws
+  - DOMAIN-SUFFIX,getav.info

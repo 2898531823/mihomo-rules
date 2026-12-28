@@ -1,0 +1,5 @@
+# mihomo rule-provider
+# 类别：SubtitleCat（个人自定义规则）
+# behavior: classical
+payload:
+  - DOMAIN-SUFFIX,subtitlecat.com
