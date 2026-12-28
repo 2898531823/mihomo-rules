@@ -19,7 +19,8 @@
 │   ├── apple.yaml             # Apple
 │   ├── microsoft.yaml         # Microsoft
 │   ├── direct.yaml            # 中国大陆常见直连域名
-│   └── proxy.yaml             # 其他常见海外基础服务
+│   ├── proxy.yaml             # 其他常见海外基础服务
+│   └── avsubtitles.yaml       # AVSubtitles（个人自定义规则）
 ├── examples/
 │   └── mihomo-config.yaml     # mihomo 配置示例
 ├── scripts/
@@ -45,6 +46,7 @@
 | `microsoft` | Microsoft、Office 365、Azure、Xbox、Bing 等 | 按需（大陆通常直连） |
 | `direct` | 中国大陆常见站点与 `.cn` 后缀 | `DIRECT` |
 | `proxy` | 其他常见海外基础服务（Docker、PyPI、Wikipedia 等） | 代理 |
+| `avsubtitles` | AVSubtitles（个人自定义规则） | 代理 |
 
 ## 在 mihomo 中使用
 

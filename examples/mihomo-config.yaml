@@ -128,7 +128,17 @@ rule-providers:
     path: ./ruleset/proxy.yaml
     interval: 86400
 
+  avsubtitles:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/2898531823/mihomo-rules/main/rules/avsubtitles.yaml"
+    path: ./ruleset/avsubtitles.yaml
+    interval: 86400
+
 rules:
+  # AVSubtitles（个人自定义规则，优先级最高）
+  - RULE-SET,avsubtitles,PROXY
   # 私有地址与本地网络直连
   - RULE-SET,private,DIRECT
   # 广告与追踪拦截

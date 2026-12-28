@@ -1,0 +1,5 @@
+# mihomo rule-provider
+# 类别：AVSubtitles（个人自定义规则）
+# behavior: classical
+payload:
+  - DOMAIN-SUFFIX,avsubtitles.com
